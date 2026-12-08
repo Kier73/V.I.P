@@ -1,0 +1,60 @@
+{
+  "elapsed_ms": 8587,
+  "exp1_procedural_model_genome": {
+    "compiled_compression_ratio_ppm": 2285714,
+    "compiled_dense_bytes": 16384,
+    "compiled_dual_audit_parity": true,
+    "compiled_genome_digest": "33bbedef04319f396ad9875df5f4ff7968ee40b1c1a922679597305f76b4712d",
+    "compiled_max_rel_frob_error_den": 500000000,
+    "compiled_max_rel_frob_error_num": 119584093,
+    "compiled_measured_rho_ppm": 950000,
+    "compiled_procedural_bytes": 7168,
+    "seed_dual_audit_parity": true,
+    "seed_genome_digest": "bceaf44b50d9ef0741dea01a6bafd612b6ca20607a322bce7dfa653a4fa1b0ae"
+  },
+  "exp2_vllang_execution": {
+    "bit_identical": true,
+    "dual_audit_parity": true,
+    "lowered_targets": [
+      "verilog_rtl",
+      "vlkc",
+      "wasm"
+    ],
+    "receipt_digest": "d8d254c1d3e52eb01a70f98f0be6e919cf56a495e8b64fc565511e163da89696",
+    "sheaf_h1_after": 0,
+    "sheaf_h1_before": 1,
+    "statement_count": 5
+  },
+  "exp3_symbolic_internet_vi": {
+    "cliffs_localized": 33,
+    "dual_audit_parity": true,
+    "max_local_bytes": 32768,
+    "mrr_after_ppm": 883333,
+    "mrr_before_ppm": 875000,
+    "override_cliff_found": true,
+    "peak_resident_bytes": 28336,
+    "quotient_cert_digest": "7fa92264f4f2bc144f13f8908776e405fc55d1d50abe40d39ab1c6a7a64c6a32",
+    "receipt_digest": "042af4cd232e815f55976c68c233f39e27abf63fabb7a58576d0cb671739a0b0",
+    "surgery_h1_after": 0,
+    "tokenizer_kind": "sentencepiece_eg2",
+    "tokens_indexed": 3587
+  },
+  "exp4_ssrf_safe_filevisor": {
+    "bytes_transferred": 4096,
+    "receipts_merkle_root": "96de5c3a8ee35c2e34edd16dde8f1001a029e3105f8d5c3d2e916ac1db88a510",
+    "rows_parsed": 417,
+    "strata_fetched": 8,
+    "strong_revision_pins_verified": 8,
+    "unique_pre_nodes": 417,
+    "zero_float_receipts_verified": true
+  },
+  "milestone": 10,
+  "reflection_log": {
+    "chain_verified": true,
+    "entry_count": 35,
+    "head_digest": "4f676f87fd3cd14142f7e25f049925dce1c976964c57b91bb7ed0a1444f460b1"
+  },
+  "schema": "vip.milestone10-report.v1",
+  "vip_version": "0.4.0",
+  "zero_float_verified": true
+}
