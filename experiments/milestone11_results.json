@@ -1,0 +1,77 @@
+{
+  "milestone": 11,
+  "date": "2026-12-07",
+  "exp1_node_compiled_flat_gauge_sheaf": {
+    "clean": {
+      "scalar_laplacian_mse": 0.12194,
+      "dense_rbf_mse": 0.12714,
+      "node_compiled_flat_gauge_mse": 0.1477,
+      "flat_gauge_mean_ms": 54.19,
+      "flat_gauge_seed_params": 96
+    },
+    "mod_noise_0.20": {
+      "scalar_laplacian_mse": 0.12931,
+      "dense_rbf_mse": 0.1581,
+      "node_compiled_flat_gauge_mse": 0.1792,
+      "flat_gauge_mean_ms": 53.2,
+      "flat_gauge_seed_params": 96
+    },
+    "noise_plus_8pct_outliers": {
+      "scalar_laplacian_mse": 0.30862,
+      "dense_rbf_mse": 1.04843,
+      "node_compiled_flat_gauge_mse": 0.19135,
+      "flat_gauge_mean_ms": 51.14,
+      "flat_gauge_seed_params": 96
+    }
+  },
+  "exp2_clamped_ddsc_v21_blackout": {
+    "unclamped_rmse_g25": 0.9135,
+    "unclamped_var_ratio_g25": 1.3008,
+    "clamped_v21_rmse_g25": 0.8675,
+    "clamped_v21_var_ratio_g25": 1.0654,
+    "clamped_v21_w1_g25": 0.1289
+  },
+  "exp3_multicontext_symbolic_cliff_refusal": {
+    "true_cliff_refusal_recall": "6/6",
+    "interior_smooth_pass_rate": "3/5",
+    "per_cliff_details": [
+      {
+        "byte_offset": 3072,
+        "refused": true,
+        "reason": "structural_jsd_cliff",
+        "jsd_ppm": 74819
+      },
+      {
+        "byte_offset": 23552,
+        "refused": true,
+        "reason": "structural_jsd_cliff",
+        "jsd_ppm": 148654
+      },
+      {
+        "byte_offset": 39936,
+        "refused": true,
+        "reason": "cross_modality_cliff",
+        "jsd_ppm": 240356
+      },
+      {
+        "byte_offset": 44800,
+        "refused": true,
+        "reason": "override_cliff",
+        "jsd_ppm": 201101
+      },
+      {
+        "byte_offset": 45824,
+        "refused": true,
+        "reason": "override_cliff",
+        "jsd_ppm": 118649
+      },
+      {
+        "byte_offset": 51200,
+        "refused": true,
+        "reason": "cross_modality_cliff",
+        "jsd_ppm": 60429
+      }
+    ]
+  },
+  "elapsed_seconds": 3.45
+}

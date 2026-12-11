@@ -1,10 +1,13 @@
 """
-vip_gpm.observed_reality.driven_dissipative_sc — Seeded Driven-Dissipative & Spectral-Cascade (DD-SC-v2)
-========================================================================================================
+vip_gpm.observed_reality.driven_dissipative_sc — Seeded Driven-Dissipative & Spectral-Cascade (DD-SC-v2.1)
+==========================================================================================================
 Observed-reality proof of concept: Open driven-dissipative phase separation coupled to a
 Kolmogorov-like high-frequency spectral cascade. Prevents multi-generation autophagy
 (variance & edge collapse) using a compact 14-scalar seed (12 quantiles + log-power-law
-slope/intercept), upgraded with automatic band-limited noise-floor gating.
+slope/intercept), upgraded with:
+  1. Automatic band-limited noise-floor gating.
+  2. Energy-conservation variance clamp (Milestone 11 fix for Milestone 8's +24.9%
+     variance overshoot under repeated burst corruption).
 """
 
 from __future__ import annotations
@@ -21,6 +24,7 @@ class DDSeed:
     spec_a0: float
     spec_beta: float
     hf_energy_active: bool
+    target_std: float = 1.0
 
 
 class DrivenDissipativeSC:
@@ -43,7 +47,6 @@ class DrivenDissipativeSC:
         total_power = float(np.sum(spec[1:]) + 1e-12)
         hf_share = float(np.sum(hf_power) / total_power)
 
-        # Auto-gating fix: disable spectral pump on band-limited signals (<0.5% HF energy)
         hf_active = hf_share >= 0.005
         if hf_active and len(ks) >= 4:
             log_k = np.log(ks)
@@ -58,6 +61,7 @@ class DrivenDissipativeSC:
             spec_a0=float(a0),
             spec_beta=float(beta),
             hf_energy_active=hf_active,
+            target_std=float(np.std(u0) + 1e-9),
         )
 
     def reconstruct(
@@ -71,13 +75,9 @@ class DrivenDissipativeSC:
         steps: int = 60,
         kappa: float = 0.35,
         eta_pot_bulk: float = 0.35,
+        clamp_variance: bool = True,
         rng: np.random.Generator | None = None,
     ) -> np.ndarray:
-        """
-        Reconstructs full signal from sparse observations y_obs[obs_mask].
-        Optional `macro_prior` (e.g. from KuramotoPLAM) anchors domain-wall positions
-        across wide contiguous byte-range blackouts to arrest Goldstone drift.
-        """
         N = len(y_obs)
         rng = rng or np.random.default_rng(2026)
         idx = np.arange(N)
@@ -85,12 +85,10 @@ class DrivenDissipativeSC:
         if len(obs_idx) == 0:
             return macro_prior.copy() if macro_prior is not None else np.zeros(N)
 
-        # Warm-start from linear interpolation (or macro_prior inside wide blackouts)
         u = np.interp(idx, obs_idx, y_obs[obs_mask])
         if macro_prior is not None and macro_weight > 0.0:
             u = np.where(obs_mask, y_obs, (1.0 - macro_weight) * u + macro_weight * macro_prior)
 
-        # Stage 1: Anisotropic edge-preserving relaxation (Perona-Malik / TV-smooth)
         mask_f = obs_mask.astype(np.float64)
         for _ in range(steps):
             grad_r = np.roll(u, -1) - u
@@ -99,16 +97,18 @@ class DrivenDissipativeSC:
             c_l = 1.0 / np.sqrt(1.0 + (grad_l / kappa) ** 2)
             div = c_r * grad_r - c_l * grad_l
             tether = 0.45 * mask_f * (y_obs - u)
-            anchor_pull = (macro_weight * 0.25 * (1.0 - mask_f) * (macro_prior - u)) if (macro_prior is not None and macro_weight > 0.0) else 0.0
+            anchor_pull = (
+                macro_weight * 0.25 * (1.0 - mask_f) * (macro_prior - u)
+                if (macro_prior is not None and macro_weight > 0.0)
+                else 0.0
+            )
             u = u + 0.18 * div + tether + anchor_pull
 
-        # Stage 2: Driven marginal free-energy restoration (quantile transport)
         ranks = np.argsort(np.argsort(u)) / max(1.0, float(N - 1))
         u_target_q = np.interp(ranks, np.array(seed.quantiles_q), np.array(seed.quantiles_v))
         eta = np.where(obs_mask, 0.05, eta_pot_bulk)
         u = (1.0 - eta) * u + eta * u_target_q
 
-        # Stage 3: Auto-gated masked spectral-cascade replenishment (unobserved bulk only)
         if seed.hf_energy_active:
             U_f = np.fft.rfft(u)
             cur_p = (np.abs(U_f) ** 2) / float(N)
@@ -121,5 +121,13 @@ class DrivenDissipativeSC:
             inj_f[k_start:] = np.sqrt(N * deficit) * np.exp(1j * phases)
             fluct = np.fft.irfft(inj_f, n=N)
             u = u + np.where(obs_mask, 0.0, fluct)
+
+        # Energy-conservation variance clamp: prevents spectral-pump overshoot under burst corruption
+        if clamp_variance and seed.target_std > 1e-6:
+            cur_std = float(np.std(u))
+            if cur_std > 1.04 * seed.target_std:
+                mu = float(np.mean(u))
+                scale = (1.02 * seed.target_std) / cur_std
+                u = np.where(obs_mask, u, mu + scale * (u - mu))
 
         return u

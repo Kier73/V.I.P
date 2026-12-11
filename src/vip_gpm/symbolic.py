@@ -304,3 +304,65 @@ class SymbolicQuotientInterpolator:
             "needs_filevisor_read": needs_read,
             "gate_reason": "cross_modality_cliff" if cross_cliff else ("high_entropy" if mean_ent > 2.45 else "smooth_quotient_ok"),
         }
+
+
+def jensen_shannon_divergence(p: np.ndarray, q: np.ndarray) -> float:
+    """Symmetric bounded Jensen-Shannon divergence (bits, in [0, 1])."""
+    p_n = np.maximum(p, 0.0)
+    q_n = np.maximum(q, 0.0)
+    p_n = p_n / (float(np.sum(p_n)) + 1e-12)
+    q_n = q_n / (float(np.sum(q_n)) + 1e-12)
+    m = 0.5 * (p_n + q_n)
+    kl_pm = float(np.sum(np.where(p_n > 1e-12, p_n * np.log2(np.maximum(p_n, 1e-12) / np.maximum(m, 1e-12)), 0.0)))
+    kl_qm = float(np.sum(np.where(q_n > 1e-12, q_n * np.log2(np.maximum(q_n, 1e-12) / np.maximum(m, 1e-12)), 0.0)))
+    return 0.5 * (kl_pm + kl_qm)
+
+
+def evaluate_unread_gap_multicontext(
+    left_windows: Sequence[bytes],
+    right_windows: Sequence[bytes],
+    *,
+    override_markers: Sequence[bytes] = (),
+    jsd_threshold: float = 0.072,
+    l2_threshold: float = 0.28,
+) -> Dict[str, int | bool | str]:
+    """
+    Milestone 11 multi-window cliff-refusal gate (fixes Milestone 9's 4/6 single-window
+    fenced-code boundary): aggregates 3-window left/right structural profiles and flags
+    `needs_filevisor_read=True` whenever majority modality disagrees OR syntax-histogram
+    Jensen-Shannon divergence / structural L2 shift exceeds threshold.
+    """
+    if not left_windows or not right_windows:
+        return {"needs_filevisor_read": True, "jsd_ppm": 1_000_000, "l2_ppm": 1_000_000, "reason": "empty_context"}
+
+    l_vecs = [window_structural_vector(b) for b in left_windows]
+    r_vecs = [window_structural_vector(b) for b in right_windows]
+    l_mods = [classify_window_modality(v, b, override_markers=override_markers) for v, b in zip(l_vecs, left_windows)]
+    r_mods = [classify_window_modality(v, b, override_markers=override_markers) for v, b in zip(r_vecs, right_windows)]
+
+    has_override = ("CLIFF_OVERRIDE" in l_mods) or ("CLIFF_OVERRIDE" in r_mods)
+    l_maj = max(set(l_mods), key=l_mods.count)
+    r_maj = max(set(r_mods), key=r_mods.count)
+
+    l_mean = np.mean(l_vecs, axis=0)
+    r_mean = np.mean(r_vecs, axis=0)
+    jsd = jensen_shannon_divergence(l_mean[:8], r_mean[:8])
+    l2 = float(np.linalg.norm(l_mean - r_mean))
+
+    needs_read = has_override or (l_maj != r_maj) or (jsd >= jsd_threshold) or (l2 >= l2_threshold)
+    if has_override:
+        reason = "override_cliff"
+    elif l_maj != r_maj:
+        reason = "cross_modality_cliff"
+    elif jsd >= jsd_threshold or l2 >= l2_threshold:
+        reason = "structural_jsd_cliff"
+    else:
+        reason = "smooth_quotient_ok"
+    return {
+        "needs_filevisor_read": needs_read,
+        "jsd_ppm": to_ppm(jsd),
+        "l2_ppm": to_ppm(l2),
+        "left_majority": l_maj,
+        "right_majority": r_maj,
+        "reason": reason,
+    }
