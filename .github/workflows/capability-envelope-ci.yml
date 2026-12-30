@@ -40,6 +40,13 @@ jobs:
           ref: 4ba584f0a504047da5060d78b2908c874b0b08c4
           path: external/FileVisor
           persist-credentials: false
+      - name: Check out The Virtual Layer runtime dependency
+        uses: actions/checkout@v4
+        with:
+          repository: Kier73/The-Virtual-Layer
+          ref: main
+          path: external/The-Virtual-Layer
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -49,7 +56,9 @@ jobs:
           python -m pip install -e ".[dev]"
           python -m pip install -e external/Structural-Vision --no-deps
         env:
-          PYTHONPATH: ${{ github.workspace }}/external/Structural-Vision/src:${{ github.workspace }}/external/FileVisor/src
+          PYTHONPATH: ${{ github.workspace }}/external/Structural-Vision/src:${{ github.workspace }}/external/FileVisor/src:${{ github.workspace }}/external/The-Virtual-Layer/The Virtual Layer/python
+          FILEVISOR_SRC: ${{ github.workspace }}/external/FileVisor/src
+          VL_ROOT: ${{ github.workspace }}/external/The-Virtual-Layer/The Virtual Layer
       - name: Run the complete repository test suite
         run: python -m pytest -q tests
         env:
