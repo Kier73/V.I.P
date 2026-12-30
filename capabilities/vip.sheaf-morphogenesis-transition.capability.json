@@ -78,20 +78,7 @@
     "schema": "vl.contract.v1",
     "type": "object"
   },
-  "intention": {
-    "domain": "sheaf-morphogenesis",
-    "goal": "Resolve sheaf H1 cleavage transitions while preserving obstruction and lineage evidence.",
-    "operations": [
-      "resolve-h1-cleavage",
-      "preserve-obstruction",
-      "seal-transition"
-    ],
-    "tags": [
-      "peer-export",
-      "strict-envelope",
-      "polyploid-connectome"
-    ]
-  },
+  "intention": "Resolve sheaf H1 cleavage over weighted adjacency and stalk matrices with deterministic numerical metrics.",
   "invariants": [
     "deterministic",
     "obstruction-preserving",
@@ -132,7 +119,7 @@
     "created_at": "2026-12-30T03:35:44.776Z",
     "created_by": "Kier73 capability mesh",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "b38fe09ee38a8c7a8a16d60ef914d249c1ffd6fe74ceb177b4cd865b83ffd42b",
+    "envelope_sha256": "cfd0c55ae9c780dde36006a6d89c2a6a87bdaac5ddfeb022e208df995104193b",
     "lineage_kind": "atomic_peer",
     "parent_capabilities": [],
     "producer": "Kier73/V.I.P",
