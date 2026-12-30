@@ -1,0 +1,2 @@
+* text=auto eol=lf
+capabilities/*.capability.json text eol=lf
