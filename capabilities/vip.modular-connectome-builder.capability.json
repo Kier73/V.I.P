@@ -1,0 +1,169 @@
+{
+  "compatibility": {
+    "envelope_schema": "vl.capability-envelope.v1",
+    "platforms": [
+      "linux"
+    ],
+    "protocol_version": "vl.capability-envelope.v1",
+    "python": ">=3.11,<3.14",
+    "python_min": "3.11",
+    "zero_float_wire": false
+  },
+  "dependencies": [
+    {
+      "identity": "savce.holonomy-transform-library",
+      "optional": false,
+      "version_constraint": ">=1.0.0,<2.0.0"
+    },
+    {
+      "identity": "istar.holonomy-seal-verifier",
+      "optional": false,
+      "version_constraint": ">=1.0.0,<2.0.0"
+    }
+  ],
+  "executable_artifacts": [
+    {
+      "entrypoint": "vip_gpm.connectome",
+      "id": "modular-connectome-builder",
+      "kind": "python_module",
+      "name": "modular-connectome-builder",
+      "path": "src/vip_gpm/connectome.py",
+      "pythonpath": [
+        "src"
+      ],
+      "sha256": "ee13a7cc15a6d17c71a6f740e0f8f014d752cfe2b0143ec8b2e540175db9e9c0",
+      "size_bytes": 4068
+    }
+  ],
+  "identity": "vip.modular-connectome-builder",
+  "input_contract": {
+    "additional_properties": false,
+    "field_types": {
+      "density": "any",
+      "max_iter": "int",
+      "n": "int",
+      "n_modules": "int",
+      "seed": "dict"
+    },
+    "media_type": "application/json",
+    "properties": {
+      "density": {
+        "type": "number"
+      },
+      "max_iter": {
+        "type": "integer"
+      },
+      "n": {
+        "type": "integer"
+      },
+      "n_modules": {
+        "type": "integer"
+      },
+      "seed": {
+        "type": "object"
+      }
+    },
+    "required": [
+      "n",
+      "density",
+      "seed"
+    ],
+    "required_fields": [
+      "n",
+      "density",
+      "seed"
+    ],
+    "required_invariants": [
+      "bounded",
+      "deterministic"
+    ],
+    "schema": "vl.contract.v1",
+    "type": "object"
+  },
+  "intention": "Build a modular connectome matrix from a typed geometric seed and bounded numerical parameters.",
+  "invariants": [
+    "deterministic",
+    "bounded",
+    "content_addressed"
+  ],
+  "output_contract": {
+    "additional_properties": false,
+    "field_types": {
+      "shape": "list",
+      "weights": "list"
+    },
+    "guaranteed_invariants": [
+      "deterministic",
+      "content_addressed"
+    ],
+    "media_type": "application/json",
+    "properties": {
+      "shape": {
+        "type": "array"
+      },
+      "weights": {
+        "type": "array"
+      }
+    },
+    "provided_fields": [
+      "weights",
+      "shape"
+    ],
+    "required": [
+      "weights"
+    ],
+    "schema": "vl.contract.v1",
+    "type": "object"
+  },
+  "provenance": {
+    "author": "Kier73",
+    "created_at": "2026-12-30T03:35:44.776Z",
+    "created_by": "Kier73 capability mesh",
+    "digest_algorithm": "sha256",
+    "envelope_sha256": "e29c6ef98b4faad4048081570d5bde89f104cb708955157d0677eb29ed7be9e0",
+    "lineage_kind": "atomic_peer",
+    "parent_capabilities": [],
+    "producer": "Kier73/V.I.P",
+    "supersedes": null
+  },
+  "resource_requirements": {
+    "deterministic": true,
+    "external_packages": [
+      "numpy"
+    ],
+    "max_bytes_transferred": 1048576,
+    "max_memory_bytes": 268435456,
+    "max_memory_mb": 256,
+    "max_time_ms": 120000,
+    "max_wall_seconds": 120,
+    "network_required": false,
+    "requires_gpu": false,
+    "requires_native_rust": false
+  },
+  "schema": "vl.capability-envelope.v1",
+  "source_repository": "Kier73/V.I.P",
+  "source_revision": "258101ddce1142b491bd4344c521894a0b88cc4f",
+  "verification_evidence": {
+    "checks_passed": 1,
+    "evidence_digest": "9d784e74f16e533a984429bee170d2c8408a8e6060b08f52351c77e3ad1b2a56",
+    "evidence_record": {
+      "artifact_path": "src/vip_gpm/connectome.py",
+      "artifact_sha256": "ee13a7cc15a6d17c71a6f740e0f8f014d752cfe2b0143ec8b2e540175db9e9c0",
+      "repository": "Kier73/V.I.P",
+      "source_revision": "258101ddce1142b491bd4344c521894a0b88cc4f",
+      "test_suite": "tests/test_vip_gpm.py",
+      "test_suite_sha256": "3354438bc40063df7e590b1a579909c79ccda06a66c758aada3fd0080ccb7322",
+      "verification_source": "pytest-on-pull-request"
+    },
+    "evidence_sha256": "9d784e74f16e533a984429bee170d2c8408a8e6060b08f52351c77e3ad1b2a56",
+    "failed_count": 0,
+    "passed": true,
+    "status": "VERIFIED",
+    "test_vectors": [
+      "tests/test_vip_gpm.py",
+      "tests/test_milestone11_v050.py"
+    ],
+    "verifier": "pytest (required pull-request gate)"
+  },
+  "version": "1.0.0"
+}
