@@ -80,20 +80,7 @@
     "schema": "vl.contract.v1",
     "type": "object"
   },
-  "intention": {
-    "domain": "connectome-construction",
-    "goal": "Construct a modular connectome from bounded module topology and deterministic seeds.",
-    "operations": [
-      "build-modular-connectome",
-      "compute-connectome-digest",
-      "measure-spectral-radius"
-    ],
-    "tags": [
-      "peer-export",
-      "strict-envelope",
-      "polyploid-connectome"
-    ]
-  },
+  "intention": "Build a modular connectome matrix from a typed geometric seed and bounded numerical parameters.",
   "invariants": [
     "deterministic",
     "bounded",
@@ -133,7 +120,7 @@
     "created_at": "2026-12-30T03:35:44.776Z",
     "created_by": "Kier73 capability mesh",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "9c358df344c11b025df0a1a4105a40fbf3d435f98ce46c2bd0f2d3352b313857",
+    "envelope_sha256": "e29c6ef98b4faad4048081570d5bde89f104cb708955157d0677eb29ed7be9e0",
     "lineage_kind": "atomic_peer",
     "parent_capabilities": [],
     "producer": "Kier73/V.I.P",
