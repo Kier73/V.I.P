@@ -23,9 +23,9 @@
   ],
   "executable_artifacts": [
     {
-      "entrypoint": "vip_gpm.connectome:build_modular_fns_connectome",
+      "entrypoint": "vip_gpm.connectome",
       "id": "modular-connectome-builder",
-      "kind": "python_callable",
+      "kind": "python_module",
       "name": "modular-connectome-builder",
       "path": "src/vip_gpm/connectome.py",
       "pythonpath": [
@@ -39,37 +39,45 @@
   "input_contract": {
     "additional_properties": false,
     "field_types": {
-      "module_count": "int",
-      "node_count": "int",
-      "seed": "int"
+      "density": "any",
+      "max_iter": "int",
+      "n": "int",
+      "n_modules": "int",
+      "seed": "dict"
     },
     "media_type": "application/json",
     "properties": {
-      "module_count": {
+      "density": {
+        "type": "number"
+      },
+      "max_iter": {
         "type": "integer"
       },
-      "node_count": {
+      "n": {
+        "type": "integer"
+      },
+      "n_modules": {
         "type": "integer"
       },
       "seed": {
-        "type": "integer"
+        "type": "object"
       }
     },
     "required": [
-      "node_count",
-      "module_count",
+      "n",
+      "density",
       "seed"
     ],
     "required_fields": [
-      "node_count",
-      "module_count",
+      "n",
+      "density",
       "seed"
     ],
     "required_invariants": [
       "bounded",
       "deterministic"
     ],
-    "schema": "vip.connectome.request.v1",
+    "schema": "vl.contract.v1",
     "type": "object"
   },
   "intention": {
@@ -94,9 +102,8 @@
   "output_contract": {
     "additional_properties": false,
     "field_types": {
-      "connectome_digest": "str",
-      "spectral_radius_ppm": "int",
-      "weights_shape": "list"
+      "shape": "list",
+      "weights": "list"
     },
     "guaranteed_invariants": [
       "deterministic",
@@ -104,27 +111,21 @@
     ],
     "media_type": "application/json",
     "properties": {
-      "connectome_digest": {
-        "type": "string"
+      "shape": {
+        "type": "array"
       },
-      "spectral_radius_ppm": {
-        "type": "integer"
-      },
-      "weights_shape": {
+      "weights": {
         "type": "array"
       }
     },
     "provided_fields": [
-      "connectome_digest",
-      "weights_shape",
-      "spectral_radius_ppm"
+      "weights",
+      "shape"
     ],
     "required": [
-      "connectome_digest",
-      "weights_shape",
-      "spectral_radius_ppm"
+      "weights"
     ],
-    "schema": "vip.connectome.operator.v1",
+    "schema": "vl.contract.v1",
     "type": "object"
   },
   "provenance": {
@@ -132,7 +133,7 @@
     "created_at": "2026-12-30T03:35:44.776Z",
     "created_by": "Kier73 capability mesh",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "a1048cc3cc56b600e89dc0d9de2bafb1991827056381ab2c3aa78185e9a98327",
+    "envelope_sha256": "9c358df344c11b025df0a1a4105a40fbf3d435f98ce46c2bd0f2d3352b313857",
     "lineage_kind": "atomic_peer",
     "parent_capabilities": [],
     "producer": "Kier73/V.I.P",
