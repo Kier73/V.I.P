@@ -1,0 +1,40 @@
+name: V.I.P capability and test gates
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "capabilities/**"
+      - ".gitattributes"
+      - ".github/workflows/**"
+  pull_request:
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "capabilities/**"
+      - ".gitattributes"
+      - ".github/workflows/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - run: python -m pytest -q tests
+
+  strict-capabilities:
+    uses: Kier73/The-Virtual-Layer/.github/workflows/capability-envelope-strict-reusable.yml@main
+    with:
+      capability_root: "."
