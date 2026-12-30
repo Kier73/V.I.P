@@ -62,7 +62,9 @@ jobs:
       - name: Run the complete repository test suite
         run: python -m pytest -q tests
         env:
-          PYTHONPATH: ${{ github.workspace }}/external/Structural-Vision/src:${{ github.workspace }}/external/FileVisor/src
+          PYTHONPATH: ${{ github.workspace }}/external/Structural-Vision/src:${{ github.workspace }}/external/FileVisor/src:${{ github.workspace }}/external/The-Virtual-Layer/The Virtual Layer/python
+          FILEVISOR_SRC: ${{ github.workspace }}/external/FileVisor/src
+          VL_ROOT: ${{ github.workspace }}/external/The-Virtual-Layer/The Virtual Layer
 
   strict-capabilities:
     uses: Kier73/The-Virtual-Layer/.github/workflows/capability-envelope-strict-reusable.yml@main
