@@ -1,0 +1,182 @@
+{
+  "compatibility": {
+    "envelope_schema": "vl.capability-envelope.v1",
+    "platforms": [
+      "linux"
+    ],
+    "protocol_version": "vl.capability-envelope.v1",
+    "python": ">=3.11,<3.14",
+    "python_min": "3.11",
+    "zero_float_wire": false
+  },
+  "dependencies": [
+    {
+      "identity": "savce.holonomy-transform-library",
+      "optional": false,
+      "version_constraint": ">=1.0.0,<2.0.0"
+    },
+    {
+      "identity": "istar.holonomy-seal-verifier",
+      "optional": false,
+      "version_constraint": ">=1.0.0,<2.0.0"
+    }
+  ],
+  "executable_artifacts": [
+    {
+      "entrypoint": "vip_gpm.morphogenesis:resolve_sheaf_h1_cleavage",
+      "id": "sheaf-morphogenesis-transition",
+      "kind": "python_callable",
+      "name": "sheaf-morphogenesis-transition",
+      "path": "src/vip_gpm/morphogenesis.py",
+      "pythonpath": [
+        "src"
+      ],
+      "sha256": "ac32568b9abc366b91ad99dbc2e6181a7af7a69c47a3d4a729b20a1a9f20b741",
+      "size_bytes": 12602
+    }
+  ],
+  "identity": "vip.sheaf-morphogenesis-transition",
+  "input_contract": {
+    "additional_properties": false,
+    "field_types": {
+      "connectome_digest": "str",
+      "spectral_radius_ppm": "int",
+      "weights_shape": "list"
+    },
+    "media_type": "application/json",
+    "properties": {
+      "connectome_digest": {
+        "type": "string"
+      },
+      "spectral_radius_ppm": {
+        "type": "integer"
+      },
+      "weights_shape": {
+        "type": "array"
+      }
+    },
+    "required": [
+      "connectome_digest",
+      "weights_shape",
+      "spectral_radius_ppm"
+    ],
+    "required_fields": [
+      "connectome_digest",
+      "weights_shape",
+      "spectral_radius_ppm"
+    ],
+    "required_invariants": [
+      "content_addressed",
+      "deterministic"
+    ],
+    "schema": "vip.connectome.operator.v1",
+    "type": "object"
+  },
+  "intention": {
+    "domain": "sheaf-morphogenesis",
+    "goal": "Resolve sheaf H1 cleavage transitions while preserving obstruction and lineage evidence.",
+    "operations": [
+      "resolve-h1-cleavage",
+      "preserve-obstruction",
+      "seal-transition"
+    ],
+    "tags": [
+      "peer-export",
+      "strict-envelope",
+      "polyploid-connectome"
+    ]
+  },
+  "invariants": [
+    "deterministic",
+    "obstruction-preserving",
+    "content_addressed"
+  ],
+  "output_contract": {
+    "additional_properties": false,
+    "field_types": {
+      "cleavage_count": "int",
+      "residual_h1_rank": "int",
+      "transition_digest": "str"
+    },
+    "guaranteed_invariants": [
+      "deterministic",
+      "obstruction-preserving",
+      "content_addressed"
+    ],
+    "media_type": "application/json",
+    "properties": {
+      "cleavage_count": {
+        "type": "integer"
+      },
+      "residual_h1_rank": {
+        "type": "integer"
+      },
+      "transition_digest": {
+        "type": "string"
+      }
+    },
+    "provided_fields": [
+      "transition_digest",
+      "cleavage_count",
+      "residual_h1_rank"
+    ],
+    "required": [
+      "transition_digest",
+      "cleavage_count",
+      "residual_h1_rank"
+    ],
+    "schema": "vip.morphogenesis.transition.v1",
+    "type": "object"
+  },
+  "provenance": {
+    "author": "Kier73",
+    "created_at": "2026-12-30T03:35:44.776Z",
+    "created_by": "Kier73 capability mesh",
+    "digest_algorithm": "sha256",
+    "envelope_sha256": "88ee0249d33a5edbd336893957e862ef4ca63a06fe0b86cee54a687f763aaa30",
+    "lineage_kind": "atomic_peer",
+    "parent_capabilities": [],
+    "producer": "Kier73/V.I.P",
+    "supersedes": null
+  },
+  "resource_requirements": {
+    "deterministic": true,
+    "external_packages": [
+      "numpy"
+    ],
+    "max_bytes_transferred": 1048576,
+    "max_memory_bytes": 268435456,
+    "max_memory_mb": 256,
+    "max_time_ms": 120000,
+    "max_wall_seconds": 120,
+    "network_required": false,
+    "requires_gpu": false,
+    "requires_native_rust": false
+  },
+  "schema": "vl.capability-envelope.v1",
+  "source_repository": "Kier73/V.I.P",
+  "source_revision": "258101ddce1142b491bd4344c521894a0b88cc4f",
+  "verification_evidence": {
+    "checks_passed": 1,
+    "evidence_digest": "f1479dcec35d82c40f563d4248546f9628911925f42416c6cfc8df4bd2705d61",
+    "evidence_record": {
+      "artifact_path": "src/vip_gpm/morphogenesis.py",
+      "artifact_sha256": "ac32568b9abc366b91ad99dbc2e6181a7af7a69c47a3d4a729b20a1a9f20b741",
+      "repository": "Kier73/V.I.P",
+      "source_revision": "258101ddce1142b491bd4344c521894a0b88cc4f",
+      "test_suite": "tests/test_milestone11_v050.py",
+      "test_suite_sha256": "d24fd3331f1d965050afc760c2dbe351904d691211368cdc9c7e968a983be487",
+      "verification_source": "pytest-on-pull-request"
+    },
+    "evidence_sha256": "f1479dcec35d82c40f563d4248546f9628911925f42416c6cfc8df4bd2705d61",
+    "failed_count": 0,
+    "passed": true,
+    "status": "VERIFIED",
+    "test_vectors": [
+      "tests/test_milestone11_v050.py",
+      "tests/test_milestone11_v050.py"
+    ],
+    "verifier": "pytest (required pull-request gate)"
+  },
+  "version": "1.0.0"
+}
