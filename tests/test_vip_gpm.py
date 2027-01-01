@@ -179,6 +179,7 @@ def test_bug04_modular_fns_and_bug05_trophic_floor_guard() -> None:
 
 
 def test_exact_integer_scaled_connectome_and_sheaf_parameters() -> None:
+    """Mathematics: integer-scaled parameters reproduce the legacy rational thresholds."""
     seed = GeometricSeed(seed_id="fns-exact-ppm", cx=-0.743643887037151, cy=0.131825904205330, zoom=80.0)
     legacy_weights = build_modular_fns_connectome(32, density=0.10, seed=seed, n_modules=3)
     exact_weights = build_modular_fns_connectome_ppm(32, density_ppm=100_000, seed=seed, n_modules=3)
