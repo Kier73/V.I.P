@@ -73,7 +73,7 @@
     ],
     "required_fields": [
       "n",
-      "density",
+      "density_ppm",
       "seed"
     ],
     "required_invariants": [
@@ -123,11 +123,11 @@
     "created_at": "2026-12-30T03:35:44.776Z",
     "created_by": "Kier73 capability mesh",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "bb4f296b4003e5747398fb71e518d29945684d0e51fb52c228b6137b468481ad",
     "lineage_kind": "atomic_peer",
     "parent_capabilities": [],
     "producer": "Kier73/V.I.P",
-    "supersedes": null
+    "supersedes": null,
+    "envelope_sha256": "7f12253906278a439e95f2d9c9aa02a23e8d996ebc90b896e5e03c1c1d37452d"
   },
   "resource_requirements": {
     "deterministic": true,
