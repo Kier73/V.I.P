@@ -82,7 +82,7 @@ def resolve_sheaf_h1_cleavage_scaled(
     beta_milli: int = 4_000,
     kappa_milli: int = 1_500,
 ) -> Tuple[np.ndarray, Dict[str, float]]:
-    """Resolve H^1 sheaf cleavage from exact integer-encoded threshold parameters."""
+    """Mathematics: use w_min=w_min_ppm/10^6, beta=beta_milli/10^3, and kappa=kappa_milli/10^3."""
     if type(w_min_ppm) is not int or not 1 <= w_min_ppm <= 1_000_000:
         raise ValueError("w_min_ppm must be an integer from 1 through 1000000")
     if type(beta_milli) is not int or not 0 <= beta_milli <= 100_000:
