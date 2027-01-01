@@ -109,7 +109,7 @@ def build_modular_fns_connectome_ppm(
     n_modules: int = 3,
     max_iter: int = 32,
 ) -> np.ndarray:
-    """Build the modular connectome from an exact integer parts-per-million density."""
+    """Mathematics: use density = density_ppm / 10^6 to build the modular connectome."""
     if type(density_ppm) is not int or not 1 <= density_ppm <= 1_000_000:
         raise ValueError("density_ppm must be an integer from 1 through 1000000")
     return build_modular_fns_connectome(
