@@ -2,7 +2,7 @@
 
 __version__ = "0.5.0"
 
-from .connectome import build_modular_fns_connectome, effective_rank, ei_balance_rows, scale_spectral_radius
+from .connectome import build_modular_fns_connectome, build_modular_fns_connectome_ppm, effective_rank, ei_balance_rows, scale_spectral_radius
 from .flat_gauge_sheaf import (
     FlatGaugeSheafResult,
     NodeCompiledFlatGaugeSheaf,
@@ -15,6 +15,7 @@ from .morphogenesis import (
     allen_cahn_morphogen_weights,
     build_certified_synthetic_dataset,
     resolve_sheaf_h1_cleavage,
+    resolve_sheaf_h1_cleavage_scaled,
 )
 from .schemas import (
     AppendOnlyReflectionLog,
@@ -51,6 +52,7 @@ __all__ = [
     "allen_cahn_morphogen_weights",
     "build_certified_synthetic_dataset",
     "build_modular_fns_connectome",
+    "build_modular_fns_connectome_ppm",
     "canonical_ascii_json",
     "cayley_so_k",
     "contains_float",
@@ -61,6 +63,7 @@ __all__ = [
     "jensen_shannon_divergence",
     "merkle_root",
     "resolve_sheaf_h1_cleavage",
+    "resolve_sheaf_h1_cleavage_scaled",
     "scale_spectral_radius",
     "sha256_canonical",
     "skew_generators",
