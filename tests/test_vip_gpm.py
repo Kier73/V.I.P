@@ -32,8 +32,10 @@ from vip_gpm import (
     WeakFormLocalRGAtlas,
     build_certified_synthetic_dataset,
     build_modular_fns_connectome,
+    build_modular_fns_connectome_ppm,
     contains_float,
     resolve_sheaf_h1_cleavage,
+    resolve_sheaf_h1_cleavage_scaled,
 )
 from vip_gpm.adapters.sv_bridge import BoundedSVStreamObserver, certify_finite_quotient
 
@@ -174,6 +176,28 @@ def test_bug04_modular_fns_and_bug05_trophic_floor_guard() -> None:
     W_cl, info = resolve_sheaf_h1_cleavage(adj, stalks, w_min=1e-3)
     assert float(np.min(W_cl[adj > 0])) >= 1e-3
     assert info["cleaved_edges"] >= 0.0
+
+
+def test_exact_integer_scaled_connectome_and_sheaf_parameters() -> None:
+    seed = GeometricSeed(seed_id="fns-exact-ppm", cx=-0.743643887037151, cy=0.131825904205330, zoom=80.0)
+    legacy_weights = build_modular_fns_connectome(32, density=0.10, seed=seed, n_modules=3)
+    exact_weights = build_modular_fns_connectome_ppm(32, density_ppm=100_000, seed=seed, n_modules=3)
+    assert np.allclose(legacy_weights, exact_weights)
+    with pytest.raises(ValueError, match="density_ppm must be an integer"):
+        build_modular_fns_connectome_ppm(32, density_ppm=100_000.0, seed=seed, n_modules=3)
+
+    adj = np.array([[0.0, 1.0, 0.0], [1.0, 0.0, 1.0], [0.0, 1.0, 0.0]])
+    stalks = np.array([[1.0, 0.0], [1.0, 0.0], [-1.0, 0.0]])
+    legacy_cleavage, legacy_metrics = resolve_sheaf_h1_cleavage(
+        adj, stalks, w_min=1e-3, beta=4.0, kappa=1.5
+    )
+    exact_cleavage, exact_metrics = resolve_sheaf_h1_cleavage_scaled(
+        adj, stalks, w_min_ppm=1_000, beta_milli=4_000, kappa_milli=1_500
+    )
+    assert np.allclose(legacy_cleavage, exact_cleavage)
+    assert legacy_metrics == exact_metrics
+    with pytest.raises(ValueError, match="w_min_ppm must be an integer"):
+        resolve_sheaf_h1_cleavage_scaled(adj, stalks, w_min_ppm=1_000.0)
 
 
 def test_end_to_end_weakform_swr_certified_synthetic_dataset() -> None:
