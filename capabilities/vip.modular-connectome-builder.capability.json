@@ -31,7 +31,7 @@
       "pythonpath": [
         "src"
       ],
-      "sha256": "ee13a7cc15a6d17c71a6f740e0f8f014d752cfe2b0143ec8b2e540175db9e9c0",
+      "sha256": "1135ff43f457dd3e8681b61a1e96d81b31203bd3091f15c70a118af8232ca0f0",
       "size_bytes": 4068
     }
   ],
@@ -39,7 +39,7 @@
   "input_contract": {
     "additional_properties": false,
     "field_types": {
-      "density": "any",
+      "density_ppm": "int",
       "max_iter": "int",
       "n": "int",
       "n_modules": "int",
@@ -47,8 +47,11 @@
     },
     "media_type": "application/json",
     "properties": {
-      "density": {
-        "type": "number"
+      "density_ppm": {
+        "maximum": 1000000,
+        "minimum": 1,
+        "type": "integer",
+        "unit": "parts_per_million"
       },
       "max_iter": {
         "type": "integer"
@@ -65,7 +68,7 @@
     },
     "required": [
       "n",
-      "density",
+      "density_ppm",
       "seed"
     ],
     "required_fields": [
@@ -120,7 +123,7 @@
     "created_at": "2026-12-30T03:35:44.776Z",
     "created_by": "Kier73 capability mesh",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "e29c6ef98b4faad4048081570d5bde89f104cb708955157d0677eb29ed7be9e0",
+    "envelope_sha256": "1a532bb5c59c7bd07e8c0d1d770cc6b18ecae42f74d1f372e60293ccb09069c7",
     "lineage_kind": "atomic_peer",
     "parent_capabilities": [],
     "producer": "Kier73/V.I.P",
@@ -142,7 +145,7 @@
   },
   "schema": "vl.capability-envelope.v1",
   "source_repository": "Kier73/V.I.P",
-  "source_revision": "258101ddce1142b491bd4344c521894a0b88cc4f",
+  "source_revision": "6674a8e99025b9d273a0c10d15a514ac8e9c2e6f",
   "verification_evidence": {
     "checks_passed": 1,
     "evidence_digest": "9d784e74f16e533a984429bee170d2c8408a8e6060b08f52351c77e3ad1b2a56",
