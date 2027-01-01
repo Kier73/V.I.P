@@ -31,7 +31,7 @@
       "pythonpath": [
         "src"
       ],
-      "sha256": "ac32568b9abc366b91ad99dbc2e6181a7af7a69c47a3d4a729b20a1a9f20b741",
+      "sha256": "8e983ae2239080c503f276bdda9b3e87c40d7c12d5856dcf2f55c43399fdd42b",
       "size_bytes": 12602
     }
   ],
@@ -40,27 +40,36 @@
     "additional_properties": false,
     "field_types": {
       "adj_weights": "list",
-      "beta": "any",
-      "kappa": "any",
+      "beta_milli": "int",
+      "kappa_milli": "int",
       "stalks": "list",
-      "w_min": "any"
+      "w_min_ppm": "int"
     },
     "media_type": "application/json",
     "properties": {
       "adj_weights": {
         "type": "array"
       },
-      "beta": {
-        "type": "number"
+      "beta_milli": {
+        "maximum": 100000,
+        "minimum": 0,
+        "type": "integer",
+        "unit": "milli_parameter"
       },
-      "kappa": {
-        "type": "number"
+      "kappa_milli": {
+        "maximum": 100000,
+        "minimum": 0,
+        "type": "integer",
+        "unit": "milli_parameter"
       },
       "stalks": {
         "type": "array"
       },
-      "w_min": {
-        "type": "number"
+      "w_min_ppm": {
+        "maximum": 1000000,
+        "minimum": 1,
+        "type": "integer",
+        "unit": "parts_per_million"
       }
     },
     "required": [
@@ -119,7 +128,7 @@
     "created_at": "2026-12-30T03:35:44.776Z",
     "created_by": "Kier73 capability mesh",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "cfd0c55ae9c780dde36006a6d89c2a6a87bdaac5ddfeb022e208df995104193b",
+    "envelope_sha256": "b6d2adbe8dd69aeefa9b24710217db0918bdbc78c9bcc4b151750ca4e06c2a25",
     "lineage_kind": "atomic_peer",
     "parent_capabilities": [],
     "producer": "Kier73/V.I.P",
@@ -141,7 +150,7 @@
   },
   "schema": "vl.capability-envelope.v1",
   "source_repository": "Kier73/V.I.P",
-  "source_revision": "258101ddce1142b491bd4344c521894a0b88cc4f",
+  "source_revision": "6674a8e99025b9d273a0c10d15a514ac8e9c2e6f",
   "verification_evidence": {
     "checks_passed": 1,
     "evidence_digest": "f1479dcec35d82c40f563d4248546f9628911925f42416c6cfc8df4bd2705d61",
