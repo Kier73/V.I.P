@@ -99,3 +99,23 @@ def build_modular_fns_connectome(
     if seed.ei_row_balanced:
         W = ei_balance_rows(W)
     return scale_spectral_radius(W, seed.target_rho_ppm / 1_000_000.0)
+
+
+def build_modular_fns_connectome_ppm(
+    n: int,
+    density_ppm: int,
+    seed: GeometricSeed,
+    *,
+    n_modules: int = 3,
+    max_iter: int = 32,
+) -> np.ndarray:
+    """Build the modular connectome from an exact integer parts-per-million density."""
+    if type(density_ppm) is not int or not 1 <= density_ppm <= 1_000_000:
+        raise ValueError("density_ppm must be an integer from 1 through 1000000")
+    return build_modular_fns_connectome(
+        n,
+        density=density_ppm / 1_000_000.0,
+        seed=seed,
+        n_modules=n_modules,
+        max_iter=max_iter,
+    )
