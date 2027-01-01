@@ -32,7 +32,7 @@
         "src"
       ],
       "sha256": "a2809650da3520ac4205e38122a79791424fbddf1377fae66edc4a0866a61f31",
-      "size_bytes": 12602
+      "size_bytes": 13575
     }
   ],
   "identity": "vip.sheaf-morphogenesis-transition",
@@ -128,11 +128,11 @@
     "created_at": "2026-12-30T03:35:44.776Z",
     "created_by": "Kier73 capability mesh",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "6b23d314d8c3bfc57b600e23cdeb346ee891083d8bed096732eb017377dc3387",
     "lineage_kind": "atomic_peer",
     "parent_capabilities": [],
     "producer": "Kier73/V.I.P",
-    "supersedes": null
+    "supersedes": null,
+    "envelope_sha256": "81a2ddf97d01d74cd024fced6106dc2a3d1f383e4388c409ab4445eb472f678a"
   },
   "resource_requirements": {
     "deterministic": true,
