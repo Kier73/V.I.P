@@ -73,7 +73,7 @@
     ],
     "required_fields": [
       "n",
-      "density",
+      "density_ppm",
       "seed"
     ],
     "required_invariants": [
