@@ -74,6 +74,30 @@ def resolve_sheaf_h1_cleavage(
     return W_new, {"tau_mad": tau, "cleaved_edges": float(cleaved)}
 
 
+def resolve_sheaf_h1_cleavage_scaled(
+    adj_weights: np.ndarray,
+    stalks: np.ndarray,
+    *,
+    w_min_ppm: int = 1_000,
+    beta_milli: int = 4_000,
+    kappa_milli: int = 1_500,
+) -> Tuple[np.ndarray, Dict[str, float]]:
+    """Resolve H^1 sheaf cleavage from exact integer-encoded threshold parameters."""
+    if type(w_min_ppm) is not int or not 1 <= w_min_ppm <= 1_000_000:
+        raise ValueError("w_min_ppm must be an integer from 1 through 1000000")
+    if type(beta_milli) is not int or not 0 <= beta_milli <= 100_000:
+        raise ValueError("beta_milli must be an integer from 0 through 100000")
+    if type(kappa_milli) is not int or not 0 <= kappa_milli <= 100_000:
+        raise ValueError("kappa_milli must be an integer from 0 through 100000")
+    return resolve_sheaf_h1_cleavage(
+        adj_weights,
+        stalks,
+        w_min=w_min_ppm / 1_000_000.0,
+        beta=beta_milli / 1_000.0,
+        kappa=kappa_milli / 1_000.0,
+    )
+
+
 # ---------------------------------------------------------------------------
 # Op Shape B: Bistable Allen-Cahn Morphogen-Warped Geodesic Metric
 # ---------------------------------------------------------------------------
