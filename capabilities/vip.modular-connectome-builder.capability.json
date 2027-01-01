@@ -32,7 +32,7 @@
         "src"
       ],
       "sha256": "a74e11c0e934d17a8229c8c1f3406eb8c6caa93ba92356ed61970cc600fa2976",
-      "size_bytes": 4068
+      "size_bytes": 4660
     }
   ],
   "identity": "vip.modular-connectome-builder",
@@ -127,7 +127,7 @@
     "parent_capabilities": [],
     "producer": "Kier73/V.I.P",
     "supersedes": null,
-    "envelope_sha256": "7f12253906278a439e95f2d9c9aa02a23e8d996ebc90b896e5e03c1c1d37452d"
+    "envelope_sha256": "9675332730e379af24d6eec11a423e0212c4895e1facbb3703ab546b73056124"
   },
   "resource_requirements": {
     "deterministic": true,
